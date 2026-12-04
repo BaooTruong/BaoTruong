@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+set -e
+
+REPO_DIR="/home/thanhvinh/F1Tenth-Repository"
+
+if [ -f /opt/ros/humble/setup.bash ]; then
+    source /opt/ros/humble/setup.bash
+fi
+source "$REPO_DIR/install/setup.bash"
+
+PIDS=()
+cleanup() {
+    echo ""
+    echo "Stopping simulation..."
+    for pid in "${PIDS[@]}"; do
+        kill "$pid" 2>/dev/null || true
+    done
+    wait 2>/dev/null || true
+}
+trap cleanup EXIT INT TERM
+
+echo "Starting F1TENTH 5-car simulation..."
+ros2 launch f1tenth_gym_ros gym_bridge_launch.py &
+PIDS+=($!)
+
+sleep 3
+
+echo "Starting 4 opponent controllers (max_speed=2.0 m/s)..."
+ros2 run controllers gap_node --ros-args -r __node:=opp_gap_1 -p scan_topic:=/opp_scan -p drive_topic:=/opp_drive -p max_speed:=2.0 &
+PIDS+=($!)
+ros2 run controllers gap_node --ros-args -r __node:=opp_gap_2 -p scan_topic:=/opp_scan_2 -p drive_topic:=/opp_drive_2 -p max_speed:=2.0 &
+PIDS+=($!)
+ros2 run controllers gap_node --ros-args -r __node:=opp_gap_3 -p scan_topic:=/opp_scan_3 -p drive_topic:=/opp_drive_3 -p max_speed:=2.0 &
+PIDS+=($!)
+ros2 run controllers gap_node --ros-args -r __node:=opp_gap_4 -p scan_topic:=/opp_scan_4 -p drive_topic:=/opp_drive_4 -p max_speed:=2.0 &
+PIDS+=($!)
+
+echo "Starting high-speed ego controller (max_speed=5.5 m/s)..."
+ros2 run controllers gap_node --ros-args -r __node:=ego_gap -p max_speed:=5.5
