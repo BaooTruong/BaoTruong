@@ -1,0 +1,10 @@
+build/
+install/
+log/
+f1tenth_final/
+f1tenth_run_*/
+__pycache__/
+*.pyc
+*.db3
+*.mcap
+*.backup
