@@ -132,6 +132,28 @@ source install/setup.bash
 ros2 run controllers race_monitor
 ```
 
+### Race Monitoring Results
+
+**1. Race Monitor – Screenshot 1**
+
+![Race Monitor 1](img/race_monitor_1.png)
+
+**2. Race Monitor – Screenshot 2**
+
+![Race Monitor 2](img/race_monitor_2.png)
+
+**3. Lap Counter Output**
+
+![Lap Counter](img/lap_counts_output.png)
+
+**4. Lap Time Output**
+
+![Lap Time](img/lap_times_output.png)
+
+**5. Race Monitor Summary**
+
+![Race Monitor Summary](img/race_monitor_summary.png)
+
 ## 7. Lap Counter and Lap Time Monitoring
 
 Check completed laps:
