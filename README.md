@@ -1,312 +1,604 @@
-# F1TENTH Simulator for Autonomous Vehicle Competitions
-The F1TENTH simulator for ROS 2 is a simulation environment designed to test control, navigation, and planning algorithms on a 1/10 scale autonomous vehicle.
+# F1TENTH Autonomous Racing Simulation
+## Final Project Report
 
-**Features of the F1TENTH Simulator in ROS 2**
-- Publishes and subscribes to ROS 2 topics, enabling interaction with virtual sensors and actuators.
-- Simulates sensors such as LiDAR and odometry.
-- Compatible with autonomous navigation algorithms.
-- Supports 1 or 2 vehicles simultaneously.
-- For a Spanish version of this file, click [here](README_es.md).
+**Course Project — Tongmyong University**
 
-## 1. Simulator Installation
+**Author:** Trương Phạm Gia Bảo  
+**Platform:** Ubuntu 22.04 LTS  
+**Middleware:** ROS 2 Humble  
+**Simulation:** F1TENTH Gym  
+**Visualization:** RViz2  
+**Programming Languages:** Python, C++
 
-### 1.1 Install Dependencies and Simulator
-- **ROS 2 Humble**: Follow the instructions [here](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debs.html)
-- **F1TENTH Gym**
+---
+
+# 1. Project Overview
+
+This project focuses on developing and experimenting with an autonomous racing system using the F1TENTH simulation environment.
+
+The project uses ROS 2 Humble and F1TENTH Gym to study autonomous vehicle control, LiDAR-based obstacle detection, path planning, multi-vehicle simulation, and race monitoring.
+
+The work was completed through a series of laboratory exercises (Lab 1–Lab 7), followed by the integration and development of additional features for the final simulation.
+
+The final project includes:
+
+- F1TENTH simulation environment setup.
+- ROS 2 package configuration and development.
+- Multiple autonomous driving controllers.
+- LiDAR-based reactive driving.
+- Path planning and waypoint recording.
+- Multi-vehicle simulation.
+- São Paulo circuit map integration.
+- Lap counter monitoring.
+- Simulation visualization using RViz2.
+- Video demonstrations and project documentation.
+
+## Project Objectives
+
+1. Understand the F1TENTH autonomous racing platform.
+2. Learn how to develop ROS 2 nodes for autonomous vehicles.
+3. Implement and experiment with different driving controllers.
+4. Understand LiDAR-based obstacle avoidance.
+5. Integrate multiple vehicles into one simulation.
+6. Monitor vehicle progress and lap counts.
+7. Build a complete and reproducible simulation workflow.
+
+---
+
+# 2. Development Environment
+
+The project was developed using the following environment:
+
+| Component | Configuration |
+|---|---|
+| Operating System | Ubuntu 22.04 LTS |
+| ROS Distribution | ROS 2 Humble |
+| Simulation Framework | F1TENTH Gym |
+| Visualization | RViz2 |
+| Programming Language | Python |
+| Additional Language | C++ |
+| Build System | Colcon |
+| Robot Communication | ROS 2 Topics |
+| Map Format | PNG and YAML |
+
+**Note:** The project was developed and tested in the local Ubuntu environment. A completely clean installation on another computer has not yet been independently verified.
+
+---
+
+# 3. Project Development Process
+
+The project was developed in several stages.
+
+## Stage 1 — Environment Installation
+
+The first stage involved preparing the Ubuntu development environment and installing the necessary ROS 2 and F1TENTH dependencies.
+
+Main tasks:
+
+- Install Ubuntu 22.04.
+- Install ROS 2 Humble.
+- Configure the ROS 2 environment.
+- Install required dependencies.
+- Download and configure the F1TENTH repository.
+- Build the ROS 2 workspace.
+- Launch the simulator and verify the environment.
+
+The installation process and initial setup are documented in the demonstration videos.
+
+**Demonstration:**
+- [Install Dependencies](videos/Install_Dependencies.mp4)
+- [Install F1TENTH](videos/Install_F1TENTH.mp4)
+
+## Stage 2 — Laboratory Exercises (Lab 1–Lab 7)
+
+Seven laboratory exercises were completed during the development process.
+
+Each laboratory helped build the knowledge and practical skills required for the final autonomous racing project.
+
+| Laboratory | Documentation |
+|---|---|
+| Lab 1 | [Lab 1 Report](Laboratories/Lab_1.md) |
+| Lab 2 | [Lab 2 Report](Laboratories/Lab_2.md) |
+| Lab 3 | [Lab 3 Report](Laboratories/Lab_3.md) |
+| Lab 4 | [Lab 4 Report](Laboratories/Lab_4.md) |
+| Lab 5 | [Lab 5 Report](Laboratories/Lab_5.md) |
+| Lab 6 | [Lab 6 Report](Laboratories/Lab_6.md) |
+| Lab 7 | [Lab 7 Report](Laboratories/Lab_7.md) |
+
+The laboratory reports include the implementation process, code, experiments, and relevant figures.
+
+---
+
+# 4. System Architecture
+
+The project is organized into several ROS 2 packages and supporting resources.
+
+## Main Components
+
+### 4.1 F1TENTH Gym ROS 2 Package
+
+Location:
+
+`src/f1tenth_gym_ros/`
+
+This package provides the connection between the F1TENTH Gym simulator and ROS 2.
+
+Main responsibilities:
+
+- Launch the simulation.
+- Connect the simulator to ROS 2.
+- Publish vehicle sensor information.
+- Receive vehicle driving commands.
+- Load maps and simulation configurations.
+- Provide robot models and RViz2 visualization resources.
+
+### 4.2 Controllers Package
+
+Location:
+
+`src/controllers/`
+
+This package contains the driving controllers developed and used throughout the project.
+
+Available controller implementations include:
+
+| Controller | Main Purpose |
+|---|---|
+| Gap Following | Reactive obstacle avoidance using LiDAR |
+| Pure Pursuit | Path-following control |
+| PID | Feedback control |
+| MPC | Model Predictive Control |
+| RRT | Sampling-based path planning |
+| TTC | Time-to-Collision-based driving logic |
+| Opponent Controller | Autonomous behavior for opponent vehicles |
+| Race Monitor | Lap counting and race progress monitoring |
+
+These implementations provide a basis for comparing different autonomous driving approaches.
+
+### 4.3 Path Planning Package
+
+Location:
+
+`src/path_planning/`
+
+This package contains waypoint-related functionality.
+
+Main file:
+
+`waypoint_recorder.py`
+
+It supports recording waypoint information for path planning and vehicle navigation experiments.
+
+### 4.4 Waypoint Data
+
+Location:
+
+`src/waypoints/`
+
+The repository includes:
+
+`levine_path.csv`
+
+This file stores waypoint data used in path-related experiments.
+
+---
+
+# 5. Simulation Environment
+
+## 5.1 Available Maps
+
+The simulator includes several map configurations.
+
+| Map | Files |
+|---|---|
+| São Paulo | `SaoPaulo_map.png`, `SaoPaulo_map.yaml` |
+| Spielberg | `Spielberg_map.png`, `Spielberg_map.yaml` |
+| Spielberg Obstacles | `Spielberg_obs_map.png`, `Spielberg_obs_map.yaml` |
+| Levine | `levine.png`, `levine.yaml` |
+| Levine B | `levineB.png`, `levineB.yaml` |
+
+The São Paulo map is used for the final simulation environment.
+
+Map files are located in:
+
+`src/f1tenth_gym_ros/maps/`
+
+## 5.2 Simulation Configuration
+
+The simulation configuration is located at:
+
+`src/f1tenth_gym_ros/config/sim.yaml`
+
+This file defines the simulation settings, including the selected map and other simulator parameters.
+
+## 5.3 Map Demonstration
+
+The following video demonstrates changing the simulation map:
+
+[Change Map](videos/Change_Map.mp4)
+
+---
+
+# 6. Autonomous Driving Controllers
+
+Several autonomous driving approaches are included in the project.
+
+## 6.1 Gap Following
+
+The Gap Following controller uses LiDAR scan data to identify available driving space and select a suitable steering direction.
+
+Its main purpose is to:
+
+- Process LiDAR measurements.
+- Detect nearby obstacles.
+- Identify free-space regions.
+- Select a safe driving direction.
+- Generate steering and speed commands.
+
+Main source file:
+
+`src/controllers/controllers/gap_node.py`
+
+## 6.2 Pure Pursuit
+
+Pure Pursuit is a path-following controller.
+
+It uses a target waypoint ahead of the vehicle to calculate the steering command required to follow a predefined path.
+
+Main source file:
+
+`src/controllers/controllers/purepursuit_node.py`
+
+## 6.3 PID Controller
+
+The PID controller uses feedback control to reduce the difference between the desired and actual system response.
+
+Main source file:
+
+`src/controllers/controllers/pid_node.py`
+
+## 6.4 Model Predictive Control
+
+The MPC controller uses a prediction-based approach to calculate control actions while considering the vehicle model and future behavior.
+
+Main source file:
+
+`src/controllers/controllers/mpc_node.py`
+
+## 6.5 RRT Path Planning
+
+Rapidly-exploring Random Tree (RRT) is included as a sampling-based path-planning approach.
+
+Main source file:
+
+`src/controllers/controllers/rrt_node.py`
+
+## 6.6 Time-to-Collision
+
+The TTC controller uses the concept of time to collision to evaluate potential collision risks.
+
+Main source file:
+
+`src/controllers/controllers/ttc_node.py`
+
+## 6.7 Opponent Controller
+
+The opponent controller provides autonomous driving behavior for the other vehicles in the multi-vehicle simulation.
+
+Main source file:
+
+`src/controllers/controllers/opponent_node.py`
+
+---
+
+# 7. Multi-Vehicle Simulation
+
+One of the main extensions of the project is the multi-vehicle racing simulation.
+
+The simulation is configured to run four vehicles:
+
+| Vehicle | Role |
+|---|---|
+| Ego | Main vehicle |
+| Opponent 1 | Autonomous opponent |
+| Opponent 2 | Autonomous opponent |
+| Opponent 3 | Autonomous opponent |
+
+The Ego vehicle is the main vehicle used for testing and evaluating the autonomous driving behavior.
+
+The opponent vehicles use the opponent controller to operate in the same simulation environment.
+
+The multi-vehicle setup makes it possible to study:
+
+- Vehicle interaction.
+- Autonomous driving behavior.
+- Obstacle avoidance in a shared environment.
+- Relative vehicle positions.
+- Multi-agent simulation and visualization.
+
+**Demonstration:**
+
+[Two Robots Simulation](videos/Two_Robots.mp4)
+
+---
+
+# 8. Lap Counter Monitoring
+
+A lap monitoring system was added to track vehicle progress during the racing simulation.
+
+The system monitors the lap counts of the vehicles and publishes the information through a ROS 2 topic.
+
+**ROS 2 Topic:**
+
+`/competition/lap_counts`
+
+The lap monitoring system is designed to:
+
+- Track the progress of each vehicle.
+- Count completed laps.
+- Publish lap count information.
+- Allow the user to monitor race progress from the terminal.
+
+To inspect the lap counter, use:
+
 ```bash
-  git clone https://github.com/f1tenth/f1tenth_gym
-  sudo apt install python3-pip
-  cd f1tenth_gym && pip3 install -e .
+ros2 topic echo /competition/lap_counts
 ```
 
-Install the simulator:
+To check whether the topic is available:
+
 ```bash
-cd $HOME
-git clone https://github.com/widegonz/F1Tenth-Repository.git
+ros2 topic list
 ```
 
-https://github.com/user-attachments/assets/984a755c-6259-4271-9f88-51f68e425af5
+This feature provides a convenient way to observe race progress without relying only on RViz2.
 
-#### 1.2. Installation of simulator dependencies
-Dependencies are installed using rosdep:
+---
+
+# 9. Project Launch and Operation
+
+A startup script named `runsim` was created to simplify the simulation workflow.
+
+The script is located in the repository root directory.
+
+## 9.1 Build the Workspace
+
+Open a terminal and navigate to the project:
 
 ```bash
-cd
-sudo apt install python3-rosdep2
-rosdep update
+cd ~/F1Tenth-Repository
+```
+
+Source ROS 2 Humble:
+
+```bash
 source /opt/ros/humble/setup.bash
-cd ~/F1Tenth-Repository
-rosdep install -i --from-path src --rosdistro humble -y
 ```
 
-https://github.com/user-attachments/assets/4c3ea5fb-4486-459f-beb7-bb7e8efa2a34
-
-#### 1.3. Update Map Path in sim.yaml
-
-To ensure that the simulator can locate the maps correctly, we need to modify the default path in the `sim.yaml` file, which is as follows:
-
-`/home/your_user/F1Tenth-Repository/src/f1tenth_gym_ros/maps/levine`
-
-In this case, the part that says `your_user` will be replaced with the username that has been set on your computer. Here’s how to do it:
-
-https://github.com/user-attachments/assets/f66baff8-8d29-4306-a2e5-d5a50eb888f3
-
-With the path modified, all we have to do is navigate to the main folder and compile our workspace.
+Build the workspace:
 
 ```bash
-cd ~/F1Tenth-Repository
-colcon build
-```
-
-#### 1.4. Start the simulation
-
-To start the simulation, make sure you have run `source` in your workspace
-```bash
-cd ~/F1Tenth-Repository
-source install/setup.bash
-```
-
-Then we use the following command to load the simulator:
-
-```bash
-ros2 launch f1tenth_gym_ros gym_bridge_launch.py
-```
-
-The first time you run the command, the simulator will take a little while to load the robot model; subsequent times, it will start up more quickly.
-
-https://github.com/user-attachments/assets/1791be99-73b6-4a22-acc2-6efa6fd40e5f
-
-#### 1.4 Execution Issues
-If you encounter an error when running the simulator's `.launch` file, you can use the following command to remove a library that causes errors on certain computers:
-```bash
-python3 -m pip uninstall -y coverage
-sudo apt purge -y python3-coverage
-```
-
-Once the library has been removed, we recompile the repository:
-```bash
-cd ~/F1Tenth-Repository
-rm -rf build/ install/ log/
 colcon build --symlink-install
+```
+
+Source the workspace:
+
+```bash
 source install/setup.bash
 ```
 
-And the simulator is restarted:
-```bash
-ros2 launch f1tenth_gym_ros gym_bridge_launch.py
-```
+## 9.2 Launch the Simulation
 
-## 2. Repository Structure
-
-The repository provided was developed based on the various tasks that can be performed within the simulator. Additionally, it includes practical information provided by the competition organizers to help users learn key aspects of autonomous navigation.
-
-<p align="center">
-  <img src="img/repo.png" />
-  <br />
-  <em>Repository Contents</em>
-</p>
-
-#### 2.1. `Laboratories` Folder
-
-This folder contains exercises provided by the competition organizers to help students learn how to use the simulator and the actual robot. There are a total of 7 exercises, covering the following topics:
-- Lab 1: Introduction to ROS 2
-- Lab 2: Automatic Emergency Braking
-- Lab 3: Wall Follower (Control Algorithm)
-- Lab 4: Follow the Gap (Control Algorithm)
-- Lab 5: Pure Pursuit (Motion Planning)
-- Lab 6: Rapidly-exploring Random Tree (RRT)
-- Lab 7: Model Predictive Control (MPC)
-
-#### 2.2. `Controllers` Package
-As the name suggests, this folder is a ROS package containing several nodes designed to control the robot’s movement—that is, to send direction and speed messages to make the robot follow a specific behavior. It is important to note that these nodes are merely a set of basic functions and structures intended to serve as a guide for each student to write their own version of the code.
-
-<p align="center">
-  <img src="img/controllers.png" />
-  <br />
-  <em>Contents of the Controllers folder</em>
-</p>
-
-There are a total of 6 nodes, each corresponding to a lab exercise. The first lab exercise is an introduction to ROS, so it is not included in this folder.
-
-- `ttc_node.py`: A node designed to contain the code necessary to ensure automatic emergency braking.
-- `pid_node.py`: Node designed to contain a PID controller for tracking one of the walls on the map.
-- `gap_node.py`: Node designed to contain the reactive `Follow the Gap` control and allow the robot to avoid obstacles.
-- `purepursuit_node.py`: Node designed to contain the code necessary for the robot to follow a predefined path.
-- `rrt_node.py`: Node designed to contain the code necessary to use the RRT algorithm and generate local trajectories that allow the robot to move and avoid obstacles.
-- `mpc_node.py`: Node designed to contain the code necessary for the robot to use the `MPC` controller to move.
-
-#### 2.3. `f1tenth_gym_ros` Package
-
-This package contains everything needed for the `f1tenth_gym` simulator to work with ROS, allowing you to use the simulator with Rviz. Generally speaking, few changes will be made to this package, aside from the `maps` and `config` folders.
-
-<p align="center">
-  <img src="img/bridge.png" />
-  <br />
-  <em>Contents of the f1tenth_gym_ros folder</em>
-</p>
-
-**`maps` folder**
-
-As the name suggests, this is where we’ll add all the maps we need for simulation. To add a map, we basically need two files:
-- A `.png` file, which represents the image of our map.
-- A `.yaml` file, which is a map configuration file in ROS 2 used for autonomous navigation.
-
-Whenever a new map needs to be added, we need both files, which are generated using SLAM tools for simultaneous localization and mapping.
-
-A basic structure of a `.yaml` file used for the simulator is as follows:
+Run the startup script:
 
 ```bash
-image: levineB.png
-resolution: 0.050000
-origin: [-25.0, -12.75, 0.000000]
-negate: 0
-occupied_thresh: 0.65
-free_thresh: 0.196 que es este arhivo .yaml?
+./runsim
 ```
 
-**Explanation of each parameter:**  
-1. **`image: levineB.png`**  
-   - This is the grayscale image representing the map of the environment.  
-   - It is typically generated using tools such as **SLAM Toolbox**, **gmapping**, or **map_server**.  
+The script starts the simulation and the configured vehicle/controller processes.
 
-2. **`resolution: 0.050000`**  
-   - Defines the size of each pixel in **meters/pixel**.  
-   - In this case, each pixel corresponds to **5 cm** in the real world.  
+## 9.3 Monitor Lap Counts
 
-3. **`origin: [-25.0, -12.75, 0.000000]`**  
-   - Defines the position of the map’s origin in the global coordinate system (X, Y, Theta).  
-   - Here, the map origin is at (-25.0, -12.75) meters and **0 radians** of rotation.  
-
-4. **`negate: 0`**  
-   - Indicates whether the image color should be inverted.  
-   - `0` means that **dark values** represent obstacles and **light values** are clear areas.  
-
-5. **`occupied_thresh: 0.65`**  
-   - Threshold limit for considering a pixel **occupied** (obstacle).  
-   - If the pixel intensity is **greater than 65%**, it is considered an **obstacle**.  
-
-6. **`free_thresh: 0.196`**  
-   - Threshold limit for considering a pixel **free**.  
-   - If the pixel intensity is **less than 19.6%**, it is considered a **navigable area**.  
-
-**`config` folder**
-This folder contains a single file named `sim.yaml`. This file contains the settings required for the simulator to function properly. Specifically, we will only modify three sections:
-
-If you want to change the map being used, modify this line:
-```bash
-    map_path: '/home/israel/F1Tenth-Repository/src/f1tenth_gym_ros/maps/levine'
-```
-
-In this case, it uses the `levine.png` map. To ensure we use a different map, we need to place the PNG file in the maps folder and modify the end of the line mentioned above to include the name of our map.
-
-https://github.com/user-attachments/assets/d1302653-d5e6-4022-9df9-a0113e9bdb12
-
-The other section to be modified is:
-```bash
-    # opponent parameters
-    num_agent: 1
-```
-Depending on whether we want 1 or 2 robots to appear in our simulation.
-
-https://github.com/user-attachments/assets/a4a5d284-6bfa-42c0-ae58-5a4694da63ec
-
-And finally:
-```bash
-    # ego starting pose on map
-    sx: 0.0
-    sy: 0.0
-    stheta: 0.0
-
-    # opp starting pose on map
-    sx1: 9.5
-    sy1: 8.5
-    stheta1: 3.14
-```
-This defines the starting position of our robots on the map. If it is set to (0,0,0), the robot appears at the origin defined in the `.yaml` file. If we want it to appear at a different position, we assign values to `x` and `y` to change the position and to `tetha` to modify the orientation.
-
-https://github.com/user-attachments/assets/6269e319-5558-458c-a9b0-5b7240a9e0cd
-
-#### 2.4. `path_planning` Package
-
-When developing autonomous navigation algorithms, it is necessary to include those that, based on a map, generate a global path while minimizing various parameters such as distance traveled, speed, and vehicle dynamics, among others.
-
-This ROS package is designed to store all algorithms developed for the purpose of performing global route planning for our mobile robot.
-
-<p align="center">
-  <img src="img/path_planning.png" />
-  <br />
-  <em>Contents of the path_planning folder</em>
-</p>
-
-The package contains a file named `waypoint_recorder.py`, which serves as a template for a ROS 2 node for an odometry-based waypoint logger. Its purpose is to record the robot’s positions (x, y, orientation w) in a CSV file as it moves, with the goal of serving as the basis for developing a waypoint-based navigation system. It is one of the algorithms mentioned for the `Pure Pursuit` controller, which uses waypoints to follow a defined trajectory.
-
-#### 2.5. `Waypoints` Folder
-
-A folder designed to hold `.csv` files that represent the various waypoints needed to define an overall path for the mobile robot to follow.
-
-**What are Waypoints?**  
-**Waypoints** are reference points in space (generally expressed as (x, y, theta) coordinates) that indicate key positions a robot or vehicle must pass through during navigation.  
-
-In the context of robotics and ROS 2, a waypoint is typically defined as:  
-- **(x, y):** Position in the plane (or in 3D if aerial or underwater navigation is used).  
-- **(theta) or (w):** The robot’s orientation at that point (in radians or quaternions).  
-
-**Why are waypoints useful?**  
-Waypoints are fundamental in multiple robotics and navigation applications:  
-
-1. **Autonomous navigation:** They are used as waypoints to help a robot plan its path from a starting point to a destination.  
-
-2. **Mapping and exploration:** In SLAM (Simultaneous Localization and Mapping), waypoints can mark explored locations or points of interest.  
-
-3. **Trajectory tracking:** A drone or mobile robot can follow a series of predefined waypoints to move in a controlled manner.  
-
-4. **Motion recording and analysis:** Waypoints can be stored to analyze a robot’s trajectory after a simulation or real-world test. 
-
-## 3. Topics in the simulation
-When we run the simulation with a single vehicle and use the `ros2 topic list` command, we get the following topics:
-
-<p align="center">
-  <img src="img/single_agent.png" />
-  <br />
-  <em>Topics with only one vehicle simulated</em>
-</p>
-
-The most important of these are:
-- `/ego_racecar/odom`: This corresponds to the robot’s odometry, where we can obtain position and orientation data.
-- `/scan`: A topic that sends messages from the LIDAR sensor, which provides information about the environment.
-- `/map`: The simulation map, which contains `OccupancyGrip`-type messages.
-- `/tf` and `/tf_static`: Publish the static and dynamic transformation trees present in the simulation.
-- `/drive`: Where messages to move the robot are published, specifically `AckermannDriveStamped` messages.
-- `/initialpose`: Topic that allows resetting the vehicle's position.
-
-When we run the simulation with two vehicles and use the `ros2 topic list` command, we get the following topics:
-<p align="center">
-  <img src="img/two_agents.png" />
-  <br />
-  <em>Topics with 2 simulated vehicles</em>
-</p>
-
-In this case, we have the same topics as we did with a single vehicle in the simulation, and in addition, the topics for the opponent’s vehicle are added:
-- `/opp_scan`: Messages from the opponent’s LIDAR.
-- `/opp_racecar/odom`: The opponent’s odometry.
-- `/opp_drive`: Where messages are published to move the opponent’s robot, such as `AckermannDriveStamped` messages.
-- `/goal_pose`: A topic that allows you to reset the opponent’s vehicle position.
-
-**Note:** When using two agents—that is, two vehicles in the simulation—we must simultaneously publish driving messages to the `/drive` and `/opp_drive` topics. If this is not done and commands are published to only one topic, neither of the two vehicles will move. The simulator detects that messages are being posted to both vehicle movement topics simultaneously, and only then does it allow movement for both; otherwise, it does not.
-
-## 4. Keyboard Teleoperation
-The `teleop_twist_keyboard` keyboard teleoperation node is also installed as part of the simulation dependencies. To enable keyboard teleoperation, set `kb_teleop` to True in `sim.yaml`. After launching the simulation, in another terminal, run:
+Open another terminal and run:
 
 ```bash
-ros2 run teleop_twist_keyboard teleop_twist_keyboard
-```
-To move the vehicle in the simulator, use the following keys:
-- `i`: to move forward.
-- `u`: to move forward and to the left.
-- `o`: to move forward and to the right.
-- `k`: to stop all movement.
-- `,`: to move backward.
-- `m`: to move backward and to the left.
-- `.`: to move backward and to the right
+source /opt/ros/humble/setup.bash
+source ~/F1Tenth-Repository/install/setup.bash
 
-https://github.com/user-attachments/assets/1961d6bf-369a-4c58-9654-8d4c7cdefe19
+ros2 topic echo /competition/lap_counts
+```
+
+## 9.4 Stop the Simulation
+
+Use:
+
+`Ctrl + C`
+
+The startup script handles the shutdown of the processes it manages.
+
+---
+
+# 10. Simulation Demonstrations
+
+The repository includes demonstration videos documenting the development and testing process.
+
+| Demonstration | Video |
+|---|---|
+| Install Dependencies | [Watch Video](videos/Install_Dependencies.mp4) |
+| Install F1TENTH | [Watch Video](videos/Install_F1TENTH.mp4) |
+| Launch Simulation | [Watch Video](videos/Launch_Simulation.mp4) |
+| Teleoperation | [Watch Video](videos/Teleoperation.mp4) |
+| Two Robots | [Watch Video](videos/Two_Robots.mp4) |
+| Change Map | [Watch Video](videos/Change_Map.mp4) |
+| Change Path | [Watch Video](videos/Change_Path.mp4) |
+| Change Pose | [Watch Video](videos/Change_Pose.mp4) |
+
+These videos demonstrate the installation, configuration, operation, and testing of the F1TENTH simulation.
+
+---
+
+# 11. Project Structure
+
+The main repository structure is organized as follows:
+
+```text
+F1Tenth-Repository/
+│
+├── Laboratories/
+│   ├── Lab_1.md
+│   ├── Lab_2.md
+│   ├── Lab_3.md
+│   ├── Lab_4.md
+│   ├── Lab_5.md
+│   ├── Lab_6.md
+│   ├── Lab_7.md
+│   └── img/
+│
+├── src/
+│   ├── controllers/
+│   │   └── controllers/
+│   │       ├── gap_node.py
+│   │       ├── mpc_node.py
+│   │       ├── opponent_node.py
+│   │       ├── pid_node.py
+│   │       ├── purepursuit_node.py
+│   │       ├── race_monitor.py
+│   │       ├── rrt_node.py
+│   │       └── ttc_node.py
+│   │
+│   ├── f1tenth_gym_ros/
+│   │   ├── config/
+│   │   ├── launch/
+│   │   ├── maps/
+│   │   └── f1tenth_gym_ros/
+│   │
+│   ├── path_planning/
+│   │   └── path_planning/
+│   │       └── waypoint_recorder.py
+│   │
+│   └── waypoints/
+│       └── levine_path.csv
+│
+├── img/
+│   ├── bridge.png
+│   ├── controllers.png
+│   ├── path_planning.png
+│   ├── repo.png
+│   ├── single_agent.png
+│   └── two_agents.png
+│
+├── videos/
+│   ├── Change_Map.mp4
+│   ├── Change_Path.mp4
+│   ├── Change_Pose.mp4
+│   ├── Install_Dependencies.mp4
+│   ├── Install_F1TENTH.mp4
+│   ├── Launch_Simulation.mp4
+│   ├── Teleoperation.mp4
+│   └── Two_Robots.mp4
+│
+├── runsim
+├── README.md
+└── README_es.md
+```
+
+---
+
+# 12. Visual Documentation
+
+## 12.1 Project Repository
+
+![Project Repository](img/repo.png)
+
+## 12.2 F1TENTH Simulation Bridge
+
+![Simulation Bridge](img/bridge.png)
+
+## 12.3 Autonomous Controllers
+
+![Controllers](img/controllers.png)
+
+## 12.4 Path Planning
+
+![Path Planning](img/path_planning.png)
+
+## 12.5 Single Vehicle Simulation
+
+![Single Agent](img/single_agent.png)
+
+## 12.6 Multi-Vehicle Simulation
+
+![Two Agents](img/two_agents.png)
+
+---
+
+# 13. Results and Discussion
+
+The project demonstrates the integration of the F1TENTH simulation environment with ROS 2 and the development of multiple autonomous driving components.
+
+The main completed development areas include:
+
+- ROS 2 Humble simulation environment.
+- Multiple controller implementations.
+- Map configuration and selection.
+- Waypoint recording and path-planning functionality.
+- Four-vehicle simulation configuration.
+- Autonomous opponent behavior.
+- Lap counter monitoring.
+- Terminal-based simulation startup workflow.
+- Video documentation of the development process.
+
+The project provides a practical environment for studying autonomous racing and experimenting with different vehicle control strategies.
+
+**Note:** Quantitative performance results, such as lap times, maximum speeds, and collision statistics, should be added only when supported by recorded experiment data.
+
+---
+
+# 14. Limitations and Future Improvements
+
+Although the project provides a functional simulation and several autonomous driving components, there are opportunities for further development.
+
+Possible future improvements include:
+
+1. Improve autonomous driving stability.
+2. Optimize controller parameters.
+3. Improve obstacle detection and avoidance.
+4. Develop more advanced multi-agent racing strategies.
+5. Improve lap-time measurement and race statistics.
+6. Add more detailed performance evaluation.
+7. Test the project on additional maps.
+8. Improve installation documentation for new computers.
+
+The current project is intended for simulation and educational purposes. Its behavior has not been validated for deployment on a physical autonomous vehicle.
+
+---
+
+# 15. Conclusion
+
+This project provided practical experience in autonomous vehicle simulation, ROS 2 development, vehicle control, path planning, and multi-agent systems.
+
+Through seven laboratory exercises and the final project implementation, the F1TENTH simulation environment was extended with multiple controller implementations, a four-vehicle simulation configuration, and a lap counter monitoring system.
+
+The project also established a structured workflow for launching the simulation, observing vehicle behavior, and documenting experimental results.
+
+Overall, this project demonstrates the application of robotics and autonomous driving concepts through the F1TENTH platform.
+
+---
+
+# 16. Author Information
+
+**Author:** Trương Phạm Gia Bảo  
+**University:** Tongmyong University  
+**Project:** F1TENTH Autonomous Racing Simulation  
+**ROS Distribution:** ROS 2 Humble  
+**Operating System:** Ubuntu 22.04 LTS
+
+---
+
+# 17. License and Attribution
+
+This repository contains and extends components from the F1TENTH ecosystem.
+
+Please retain the original license notices and attribution information associated with upstream packages and source code.
+
+The project is intended for academic learning, simulation, and research purposes.
