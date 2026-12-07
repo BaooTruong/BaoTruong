@@ -4,11 +4,10 @@
 
 | Information | Details |
 |---|---|
-| Full Name | Trương Phạm Gia Bảo |
+| Full Name | Truong Pham Gia Bao |
 | University | Tongmyong University |
 | Country | South Korea |
 | Project | F1TENTH Autonomous Racing Simulation |
-| Role | Project Developer |
 
 ## 2. Project Overview
 
