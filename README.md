@@ -1,4 +1,4 @@
-# F1TENTH Autonomous Racing Simulation
+# F1TENTH Reactive Controller Competition
 
 ## 1. Author Information
 
@@ -7,13 +7,17 @@
 | Full Name | Truong Pham Gia Bao |
 | University | Tongmyong University |
 | Country | South Korea |
-| Project | F1TENTH Autonomous Racing Simulation |
+| Course | Autonomous Vehicles |
+| Project | Reactive Controller Competition in F1TENTH |
+| Assigned Track | São Paulo |
 
 ## 2. Project Overview
 
-This project develops an autonomous racing simulation using F1TENTH Gym and ROS 2 Humble.
+This project focuses on developing an autonomous racing system using F1TENTH Gym and ROS 2 Humble.
 
-It includes seven laboratory exercises and additional development of autonomous driving, multi-vehicle racing, path planning, and race monitoring.
+The main objective is to implement a reactive Follow-the-Gap controller for autonomous navigation and obstacle avoidance.
+
+The project also includes multi-vehicle racing, static and dynamic obstacle challenges, lap counting, lap-time monitoring, and ROS bag recording.
 
 ## 3. Development Environment
 
@@ -22,16 +26,18 @@ It includes seven laboratory exercises and additional development of autonomous 
 - **Simulator:** F1TENTH Gym
 - **Visualization:** RViz2
 - **Programming:** Python and C++
+- **Racing Track:** São Paulo
 
 ## 4. Main Features
 
-- **Autonomous Driving:** Gap Following, Pure Pursuit, PID, MPC, RRT, and TTC.
-- **LiDAR Obstacle Avoidance:** Detecting and avoiding obstacles.
-- **Path Planning:** Waypoint recording and path following.
-- **Multi-Vehicle Racing:** Four vehicles in one simulation.
-- **Race Track:** São Paulo map and other available maps.
-- **Lap Counter:** Monitoring completed laps.
-- **Lap Time Monitoring:** Tracking lap-time information.
+- **Reactive Controller:** Follow-the-Gap algorithm for autonomous driving.
+- **LiDAR Obstacle Avoidance:** Detecting obstacles and selecting safe driving directions.
+- **Static Obstacle Challenge:** Navigating around five static obstacles.
+- **Dynamic Obstacle Challenge:** Multi-vehicle racing and overtaking.
+- **Multi-Vehicle Simulation:** One Ego vehicle and three opponent vehicles.
+- **Lap Counter:** Automatically monitoring completed laps.
+- **Lap Time Monitoring:** Recording lap-time information.
+- **ROS Bag Recording:** Recording and replaying simulation data.
 - **Visualization:** Real-time simulation using RViz2.
 
 ## 5. Project Structure
@@ -168,10 +174,14 @@ The project includes seven laboratory exercises:
 
 ## 10. Conclusion
 
-This project demonstrates practical applications of ROS 2, autonomous vehicle control, LiDAR-based obstacle avoidance, path planning, multi-vehicle simulation, and race monitoring.
+This project demonstrates the implementation of a reactive Follow-the-Gap controller using ROS 2 and the F1TENTH simulation environment.
+
+It combines autonomous driving, LiDAR-based obstacle avoidance, multi-vehicle racing, lap counting, and lap-time monitoring.
+
+The project provides practical experience in autonomous vehicle development and reactive racing algorithms.
 
 ---
 
-**Author:** Trương Phạm Gia Bảo  
+**Author:** Truong Pham Gia Bao  
 **University:** Tongmyong University  
-**Project:** F1TENTH Autonomous Racing Simulation
+**Project:** F1TENTH Reactive Controller Competition
