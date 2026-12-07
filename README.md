@@ -2,14 +2,14 @@
 
 ## 1. Author Information
 
-| Information | Details |
-|---|---|
-| Full Name | Truong Pham Gia Bao |
-| University | Tongmyong University |
-| Country | South Korea |
-| Course | Autonomous Vehicles |
-| Project | Reactive Controller Competition in F1TENTH |
-| Assigned Track | São Paulo |
+| Information    | Details                                    |
+| -------------- | ------------------------------------------ |
+| Full Name      | Truong Pham Gia Bao                        |
+| University     | Tongmyong University                       |
+| Country        | South Korea                                |
+| Course         | Autonomous Vehicles                        |
+| Project        | Reactive Controller Competition in F1TENTH |
+| Assigned Track | São Paulo                                  |
 
 ## 2. Project Overview
 
@@ -42,16 +42,16 @@ The project also includes multi-vehicle racing, static and dynamic obstacle chal
 
 ## 5. Project Structure
 
-| Directory | Description |
-|---|---|
-| `src/controllers/` | Autonomous driving controllers and race monitor |
-| `src/f1tenth_gym_ros/` | Simulation package and maps |
-| `src/path_planning/` | Path planning tools |
-| `src/waypoints/` | Waypoint data |
-| `Laboratories/` | Seven laboratory reports |
-| `videos/` | Demonstration videos |
-| `img/` | Project images |
-| `runsim` | Simulation startup script |
+| Directory              | Description                                     |
+| ---------------------- | ----------------------------------------------- |
+| `src/controllers/`     | Autonomous driving controllers and race monitor |
+| `src/f1tenth_gym_ros/` | Simulation package and maps                     |
+| `src/path_planning/`   | Path planning tools                             |
+| `src/waypoints/`       | Waypoint data                                   |
+| `Laboratories/`        | Seven laboratory reports                        |
+| `videos/`              | Demonstration videos                            |
+| `img/`                 | Project images                                  |
+| `runsim`               | Simulation startup script                       |
 
 ## 6. How to Launch the Complete System
 
@@ -59,7 +59,7 @@ The project also includes multi-vehicle racing, static and dynamic obstacle chal
 
 Open Terminal 1:
 
-```bash
+```
 cd ~/F1Tenth-Repository
 source /opt/ros/humble/setup.bash
 source install/setup.bash
@@ -70,7 +70,7 @@ ros2 launch f1tenth_gym_ros gym_bridge_launch.py
 
 Open Terminal 2:
 
-```bash
+```
 cd ~/F1Tenth-Repository
 source /opt/ros/humble/setup.bash
 source install/setup.bash
@@ -84,7 +84,7 @@ ros2 run controllers opponent_node --ros-args \
 
 Open Terminal 3:
 
-```bash
+```
 cd ~/F1Tenth-Repository
 source /opt/ros/humble/setup.bash
 source install/setup.bash
@@ -98,7 +98,7 @@ ros2 run controllers opponent_node --ros-args \
 
 Open Terminal 4:
 
-```bash
+```
 cd ~/F1Tenth-Repository
 source /opt/ros/humble/setup.bash
 source install/setup.bash
@@ -112,7 +112,7 @@ ros2 run controllers opponent_node --ros-args \
 
 Open Terminal 5:
 
-```bash
+```
 cd ~/F1Tenth-Repository
 source /opt/ros/humble/setup.bash
 source install/setup.bash
@@ -124,7 +124,7 @@ ros2 run controllers gap_node
 
 Open Terminal 6:
 
-```bash
+```
 cd ~/F1Tenth-Repository
 source /opt/ros/humble/setup.bash
 source install/setup.bash
@@ -154,19 +154,19 @@ ros2 run controllers race_monitor
 
 Check completed laps:
 
-```bash
+```
 ros2 topic echo /competition/lap_counts
 ```
 
 Check lap times:
 
-```bash
+```
 ros2 topic echo /competition/lap_times
 ```
 
 Get the latest lap-count message once:
 
-```bash
+```
 ros2 topic echo /competition/lap_counts --once
 ```
 
@@ -174,19 +174,15 @@ ros2 topic echo /competition/lap_counts --once
 
 The project includes seven laboratory exercises:
 
-[Lab 1](Laboratories/Lab_1.md) | [Lab 2](Laboratories/Lab_2.md) | [Lab 3](Laboratories/Lab_3.md) | [Lab 4](Laboratories/Lab_4.md) | [Lab 5](Laboratories/Lab_5.md) | [Lab 6](Laboratories/Lab_6.md) | [Lab 7](Laboratories/Lab_7.md)
+Lab 1 | Lab 2 | Lab 3 | Lab 4 | Lab 5 | Lab 6 | Lab 7
 
 ## 9. Demonstration Videos
 
 **Main Project Demonstration**
 
-[![Main Project Demo](https://img.youtube.com/vi/Zsa4oP5Zw2A/hqdefault.jpg)](https://www.youtube.com/watch?v=Zsa4oP5Zw2A)
-
 [Watch Main Project Video](https://www.youtube.com/watch?v=Zsa4oP5Zw2A)
 
 **Lap Counter and Lap Time Update**
-
-[![Lap Monitoring Update](https://img.youtube.com/vi/cHzKhxgB9Jk/hqdefault.jpg)](https://www.youtube.com/watch?v=cHzKhxgB9Jk)
 
 [Watch Lap Monitoring Update](https://www.youtube.com/watch?v=cHzKhxgB9Jk)
 
