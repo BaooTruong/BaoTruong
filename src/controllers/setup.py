@@ -23,9 +23,11 @@ setup(
             'ttc_node = controllers.ttc_node:main',
             'pid_node = controllers.pid_node:main',
             'gap_node = controllers.gap_node:main',
+            'opponent_node = controllers.opponent_node:main',
             'purepursuit_node = controllers.purepursuit_node:main',
             'rrt_node = controllers.rrt_node:main',
             'mpc_node = controllers.mpc_node:main',
+            'race_monitor = controllers.race_monitor:main',
         ],
     },
 )
