@@ -136,11 +136,19 @@ ros2 run controllers race_monitor
 
 **1. Race Monitor**
 
+![Race Monitor](img/race_monitor.png)
+
 **3. Lap Counter Output**
+
+![Lap Counter Output](img/lap_counts_output.png)
 
 **4. Lap Time Output**
 
+![Lap Time Output](img/lap_times_output.png)
+
 **5. Race Monitor Summary**
+
+![Race Monitor Summary](img/race_monitor_summary.png)
 
 ## 7. Lap Counter and Lap Time Monitoring
 
